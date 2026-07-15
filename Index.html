@@ -1,0 +1,69 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FootballStream Live</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        .loader { border: 4px solid #1e293b; border-top: 4px solid #ef4444; border-radius: 50%; width: 50px; height: 50px; animation: spin 1s linear infinite; }
+        @keyframes spin { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
+    </style>
+
+<script src="https://pl28172567.effectivecpmnetwork.com/9a/99/4a/9a994a23da5aa94f36a178f11944f7f2.js"></script>
+
+</head>
+<body class="bg-slate-950 text-white font-sans p-6">
+
+    <header class="max-w-6xl mx-auto mb-10">
+        <h1 class="text-3xl font-black text-red-600 uppercase tracking-tighter">Football Hub</h1>
+    </header>
+
+    <main class="max-w-6xl mx-auto grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6" id="grid"></main>
+
+    <!-- Modal -->
+    <div id="modal" class="hidden fixed inset-0 bg-black/90 z-50 flex items-center justify-center p-4">
+        <div class="bg-slate-900 p-6 rounded-2xl max-w-2xl w-full border border-slate-700">
+            <div class="flex justify-between items-center mb-4">
+                <h2 id="modal-title" class="text-xl font-bold"></h2>
+                <button onclick="closeModal()" class="text-slate-400 hover:text-white">✕ Close</button>
+            </div>
+            <div class="h-64 bg-black rounded-lg flex flex-col items-center justify-center">
+                <div class="loader"></div>
+                <p class="mt-4 text-slate-500 uppercase tracking-widest text-sm">Buffering match feed...</p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const channels = ['Football Link 1', 'Football Link 2', 'Football Link 3', 'Football Link 4', 'Football Link 5', 'Football Link 6'];
+        const grid = document.getElementById('grid');
+
+        channels.forEach(name => {
+            grid.innerHTML += `
+                <div class="bg-slate-900 p-4 rounded-xl border border-slate-800 cursor-pointer hover:border-red-600 transition" onclick="openModal('${name}')">
+                    <div class="h-32 bg-slate-950 rounded flex items-center justify-center mb-4 text-slate-700 text-xs tracking-widest uppercase">
+                        Stream Preview
+                    </div>
+                    <div class="flex justify-between items-center">
+                        <h2 class="font-bold">${name}</h2>
+                        <div class="flex items-center gap-1 text-[10px] text-green-400 font-bold bg-green-950 px-2 py-0.5 rounded">
+                            <span>●</span> ONLINE
+                        </div>
+                    </div>
+                </div>
+            `;
+        });
+
+        function openModal(name) {
+            document.getElementById('modal-title').innerText = name;
+            document.getElementById('modal').classList.remove('hidden');
+        }
+
+        function closeModal() {
+            document.getElementById('modal').classList.add('hidden');
+        }
+    </script>
+</body>
+</html>
